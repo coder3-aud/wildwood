@@ -6,10 +6,26 @@
     <meta name="theme-color" content="#17251c">
     <title>Wildwood — Top-Down Explorer</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="game.js" type="module"></script>
+    <script src="entities/Character.js" defer></script>
+    <script src="entities/Enemy.js" defer></script>
+    <script src="entities/Tree.js" defer></script>
+    <script src="entities/Weapon.js" defer></script>
+    <script src="game.js" defer></script>
   </head>
   <body>
     <section id="start-page" class="start-page" aria-labelledby="start-title">
+      <div class="start-scene" aria-hidden="true">
+        <img class="scene-tree scene-tree-1" src="../assets/tree-green.png" alt="">
+        <img class="scene-tree scene-tree-2" src="../assets/tree-orange.png" alt="">
+        <img class="scene-tree scene-tree-3" src="../assets/tree-green.png" alt="">
+        <img class="scene-tree scene-tree-4" src="../assets/tree-green.png" alt="">
+        <img class="scene-tree scene-tree-5" src="../assets/tree-orange.png" alt="">
+        <img class="scene-tree scene-tree-6" src="../assets/tree-green.png" alt="">
+        <img class="scene-detail scene-bush-1" src="../assets/tile058^2.png" alt="">
+        <img class="scene-detail scene-bush-2" src="../assets/tile059^2.png" alt="">
+        <img class="scene-detail scene-rock" src="../assets/tile092^2.png" alt="">
+        <img class="scene-detail scene-player" src="../assets/player.png" alt="">
+      </div>
       <div class="start-page-shell">
         <header class="start-brand">
           <p class="eyebrow">A LITTLE WORLD TO EXPLORE</p>

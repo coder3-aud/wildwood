@@ -1,7 +1,7 @@
-export const TREE_WIDTH_TILES = 2;
-export const TREE_HEIGHT_TILES = 3;
+const TREE_WIDTH_TILES = 2;
+const TREE_HEIGHT_TILES = 3;
 
-export class Tree {
+class Tree {
   constructor(rootIndex, variant = 0) {
     this.rootIndex = rootIndex;
     this.variant = variant;
