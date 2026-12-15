@@ -1,10 +1,10 @@
- export class Weapon {
+class Weapon {
   constructor({ id, name, damage, range, cooldown, icon }) {
     Object.assign(this, { id, name, damage, range, cooldown, icon });
   }
 }
 
-export class Sword extends Weapon {
+class Sword extends Weapon {
   constructor() {
     super({
       id: "sword",
@@ -17,7 +17,7 @@ export class Sword extends Weapon {
   }
 }
 
-export class Spear extends Weapon {
+class Spear extends Weapon {
   constructor() {
     super({
       id: "spear",
@@ -30,7 +30,7 @@ export class Spear extends Weapon {
   }
 }
 
-export class Axe extends Weapon {
+class Axe extends Weapon {
   constructor() {
     super({
       id: "axe",
@@ -43,7 +43,7 @@ export class Axe extends Weapon {
   }
 }
 
-export const WEAPONS = Object.freeze({
+const WEAPONS = Object.freeze({
   sword: new Sword(),
   spear: new Spear(),
   axe: new Axe(),

@@ -1,8 +1,3 @@
-import { Character } from "./js/entities/Character.js";
-import { ENEMY_MAX_HEALTH, Enemy, FlyingEnemy, GroundEnemy } from "./js/entities/Enemy.js";
-import { TREE_HEIGHT_TILES, TREE_WIDTH_TILES, Tree } from "./js/entities/Tree.js";
-import { WEAPONS } from "./js/entities/Weapon.js";
-
 (() => {
   const TILE_SIZE = 32;
   const MAP_COLUMNS = 2500;
@@ -168,7 +163,7 @@ import { WEAPONS } from "./js/entities/Weapon.js";
   for (const filename of SPRITE_FILES) {
     const image = new Image();
     image.onerror = () => console.error(`Unable to load sprite: assets/${filename}`);
-    image.src = `assets/${filename}`;
+    image.src = `../assets/${filename}`;
     spriteImages.set(filename.slice(0, -4), image);
   }
 
@@ -466,6 +461,18 @@ import { WEAPONS } from "./js/entities/Weapon.js";
     });
   }
 
+  function serializeAssetImage(asset) {
+    try {
+      return asset.canvas.toDataURL("image/png");
+    } catch (error) {
+      // Some browsers taint canvases drawn from local files.
+      if (error.name === "SecurityError" && location.protocol === "file:" && asset.imageUrl) {
+        return asset.imageUrl;
+      }
+      throw error;
+    }
+  }
+
   function createSaveSnapshot(slot) {
     const savedAssets = new Map();
     const customObjects = Array.from(world.customObjects, ([index, asset]) => {
@@ -478,7 +485,7 @@ import { WEAPONS } from "./js/entities/Weapon.js";
           source: asset.source || "save",
           behindPlayer: asset.behindPlayer,
           hitbox: { ...asset.hitbox },
-          image: asset.canvas.toDataURL("image/png"),
+          image: serializeAssetImage(asset),
         });
       }
       return [index, savedAssets.get(asset.id).key];
@@ -679,6 +686,7 @@ import { WEAPONS } from "./js/entities/Weapon.js";
         label: assetData.label,
         path: assetData.path,
         source: assetData.source,
+        imageUrl: assetData.image,
         canvas: createNormalizedArt(image, false),
       };
       addCustomAsset(asset);
@@ -848,7 +856,7 @@ import { WEAPONS } from "./js/entities/Weapon.js";
       label.textContent = asset.label;
       if (asset.file) {
         const image = document.createElement("img");
-        image.src = `assets/${asset.file}`;
+        image.src = `../assets/${asset.file}`;
         image.alt = "";
         image.draggable = false;
         button.append(image);
@@ -941,7 +949,7 @@ import { WEAPONS } from "./js/entities/Weapon.js";
     button.dataset.editorValue = asset.id;
 
     const image = document.createElement("img");
-    image.src = asset.canvas.toDataURL("image/png");
+    image.src = asset.imageUrl || asset.canvas.toDataURL("image/png");
     image.alt = "";
     image.draggable = false;
 
@@ -957,7 +965,7 @@ import { WEAPONS } from "./js/entities/Weapon.js";
       const image = new Image();
       image.onload = () => resolve({ path, index, image });
       image.onerror = () => resolve({ path, index });
-      image.src = `assets/${path}`;
+      image.src = `../assets/${path}`;
     }));
 
     Promise.all(partRequests).then((parts) => {
@@ -980,6 +988,7 @@ import { WEAPONS } from "./js/entities/Weapon.js";
             path,
             source: "tileset",
             tileSize: TILE_SIZE,
+            imageUrl: `../assets/${path}`,
             canvas: createNormalizedArt(image, false),
           });
           loadedCount += 1;
@@ -1141,7 +1150,7 @@ import { WEAPONS } from "./js/entities/Weapon.js";
     }
 
     hitboxAssetLabel.textContent = asset.label;
-    hitboxPreviewImage.src = asset.canvas.toDataURL("image/png");
+    hitboxPreviewImage.src = asset.imageUrl || asset.canvas.toDataURL("image/png");
     hitboxEnabledInput.checked = asset.hitbox.enabled;
     behindPlayerInput.checked = asset.behindPlayer;
     for (const [field, input] of Object.entries(hitboxFields)) {

@@ -48,38 +48,78 @@ button {
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 42%, rgb(71 104 66 / 33%), transparent 43%),
-    radial-gradient(ellipse at 50% 100%, rgb(45 71 48 / 55%), transparent 55%),
-    #111a15;
+  background: #192b1c;
 }
 
-.start-page::before,
-.start-page::after {
+.start-scene {
   position: absolute;
-  right: -10%;
-  bottom: -34%;
-  left: -10%;
-  height: 56%;
-  border-radius: 50% 50% 0 0;
-  background: linear-gradient(180deg, rgb(45 72 49 / 30%), rgb(24 42 30 / 75%));
-  content: "";
+  inset: 0;
+  overflow: hidden;
+  background: #405c38 url("../assets/tile024.png") repeat;
+  background-size: 96px 96px;
+  image-rendering: pixelated;
   pointer-events: none;
 }
 
-.start-page::after {
-  right: -24%;
-  bottom: -43%;
-  left: -24%;
-  height: 58%;
-  background: linear-gradient(180deg, rgb(31 54 38 / 44%), #111a15);
+.start-scene::before,
+.start-scene::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+.start-scene::before {
+  background:
+    radial-gradient(ellipse at 50% 47%, rgb(19 33 23 / 32%) 0%, rgb(12 25 17 / 58%) 76%),
+    linear-gradient(180deg, rgb(12 24 18 / 38%), transparent 45%, rgb(9 20 14 / 48%));
+}
+
+.start-scene::after {
+  background:
+    radial-gradient(circle at 23% 30%, #e6d58d 0 1px, transparent 3px),
+    radial-gradient(circle at 78% 23%, #e6d58d 0 1px, transparent 3px),
+    radial-gradient(circle at 84% 66%, #e6d58d 0 1px, transparent 3px),
+    radial-gradient(circle at 17% 72%, #e6d58d 0 1px, transparent 3px);
+  opacity: 0.75;
+}
+
+.start-scene img {
+  position: absolute;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 14px 8px rgb(6 17 10 / 35%));
+}
+
+.scene-tree {
+  width: clamp(150px, 20vw, 280px);
+}
+
+.scene-tree-1 { top: -10%; left: -4%; }
+.scene-tree-2 { top: 20%; left: 8%; width: clamp(120px, 15vw, 210px); }
+.scene-tree-3 { bottom: -14%; left: -3%; }
+.scene-tree-4 { top: -12%; right: -3%; }
+.scene-tree-5 { top: 30%; right: 6%; width: clamp(120px, 15vw, 210px); }
+.scene-tree-6 { right: -3%; bottom: -15%; }
+
+.scene-detail {
+  width: clamp(55px, 8vw, 100px);
+}
+
+.scene-bush-1 { bottom: 15%; left: 15%; }
+.scene-bush-2 { top: 13%; right: 19%; }
+.scene-rock { right: 19%; bottom: 15%; }
+.scene-player {
+  bottom: 11%;
+  left: 50%;
+  width: clamp(60px, 7vw, 84px);
+  transform: translateX(-50%);
 }
 
 .start-page-shell {
   position: relative;
   z-index: 1;
   display: grid;
-  width: min(1120px, calc(100% - 48px));
+  width: min(850px, calc(100% - 48px));
   min-height: 100vh;
   min-height: 100svh;
   grid-template-rows: auto 1fr auto;
@@ -92,20 +132,25 @@ button {
 }
 
 .start-brand .eyebrow {
-  margin-bottom: 12px;
+  margin: 0 0 12px;
+  color: #d7d9a8;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.25em;
 }
 
 .start-brand h1 {
-  color: #f0f5e9;
+  margin: 0;
+  color: #f6f1d8;
   font-size: clamp(3.2rem, 8vw, 5.7rem);
-  text-shadow: 0 12px 40px rgb(0 0 0 / 28%);
+  text-shadow: 0 4px 0 #31462a, 0 12px 40px rgb(0 0 0 / 65%);
 }
 
 .start-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(240px, 1.15fr) minmax(0, 1fr);
   align-items: center;
-  gap: 30px;
+  gap: clamp(12px, 3vw, 30px);
 }
 
 .start-side-button {
@@ -115,10 +160,11 @@ button {
   justify-items: center;
   gap: 12px;
   padding: 18px;
-  border: 1px solid rgb(205 224 188 / 19%);
+  border: 1px solid rgb(224 226 184 / 35%);
   border-radius: 14px;
   color: #dce8d7;
-  background: rgb(26 40 30 / 66%);
+  background: rgb(18 32 22 / 88%);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 22%), inset 0 1px rgb(255 255 255 / 5%);
   font-size: 0.9rem;
   font-weight: 650;
   line-height: 1.35;
@@ -151,8 +197,9 @@ button {
 
 .start-prompt {
   margin: 0;
-  color: #b6c7ad;
+  color: #e6e9d4;
   font-size: 0.9rem;
+  text-shadow: 0 2px 8px #111a15;
   letter-spacing: 0.04em;
 }
 
@@ -184,9 +231,10 @@ button {
   gap: 16px;
   padding-top: 20px;
   border-top: 1px solid rgb(205 224 188 / 12%);
-  color: #849382;
+  color: #d2d7be;
   font-size: 0.66rem;
   letter-spacing: 0.1em;
+  text-shadow: 0 2px 6px #111a15;
   text-transform: uppercase;
 }
 
@@ -578,7 +626,7 @@ button {
 .editor-eyebrow {
   margin: 0 0 4px;
   color: #9db884;
-  font-size: 0.6rem;
+  font-size: 0.78rem;
   font-weight: 750;
   letter-spacing: 0.15em;
 }
@@ -997,7 +1045,7 @@ button {
   .start-side-button {
     min-height: 96px;
     padding: 12px 8px;
-    font-size: 0.78rem;
+    font-size: 0.6rem;
   }
 
   .play-button {

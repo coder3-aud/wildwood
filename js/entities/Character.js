@@ -1,4 +1,4 @@
-export class Character {
+class Character {
   constructor(state = {}) {
     this.reset(state);
   }

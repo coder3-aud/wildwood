@@ -1,6 +1,6 @@
-export const ENEMY_MAX_HEALTH = 60;
+const ENEMY_MAX_HEALTH = 60;
 
-export class Enemy {
+class Enemy {
   constructor(state = {}) {
     Object.assign(this, {
       x: 0,
@@ -20,13 +20,13 @@ export class Enemy {
   }
 }
 
-export class GroundEnemy extends Enemy {
+class GroundEnemy extends Enemy {
   constructor(state = {}) {
     super({ ...state, airborne: false });
   }
 }
 
-export class FlyingEnemy extends Enemy {
+class FlyingEnemy extends Enemy {
   constructor(state = {}) {
     super({ ...state, airborne: true });
   }

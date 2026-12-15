@@ -30,10 +30,10 @@ if [ "$attempt" -eq 40 ]; then
   exit 1
 fi
 
-if ! open -a "Google Chrome" http://127.0.0.1:8000; then
-  echo "Unable to open Google Chrome. Visit http://127.0.0.1:8000 in your browser."
+if ! open -a "Google Chrome" http://127.0.0.1:8000/js/; then
+  echo "Unable to open Google Chrome. Visit http://127.0.0.1:8000/js/ in your browser."
   exit 1
 fi
 
-echo "Wildwood is running at http://127.0.0.1:8000. Close this window to stop the server."
+echo "Wildwood is running at http://127.0.0.1:8000/js/. Close this window to stop the server."
 wait "$server_pid"
